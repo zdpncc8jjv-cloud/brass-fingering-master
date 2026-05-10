@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Brass Fingering Master</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- VexFlow CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Brass Fingering Master</h1>
+        <div class="selectors">
+            <select id="instrument-select"></select>
+            <select id="type-select"></select>
+        </div>
+        <div class="stats-bar">
+            <div class="stat-box">
+                <span>Accuracy</span>
+                <strong id="stat-accuracy">0.0%</strong>
+            </div>
+            <div class="stat-box">
+                <span>Avg Speed</span>
+                <strong id="stat-speed">-</strong>
+            </div>
+            <div class="stat-box">
+                <span>Streak</span>
+                <strong id="stat-streak">0</strong>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div id="score-container"></div>
+        <div id="feedback"></div>
+    </main>
+
+    <section class="valves-section">
+        <div id="valves-container" class="valves-layout-piston">
+            <div class="valve-btn" data-valve="T" style="display:none">T</div>
+            <div class="valve-btn" data-valve="4" style="display:none">4</div>
+            <div class="valve-btn" data-valve="3">3</div>
+            <div class="valve-btn" data-valve="2">2</div>
+            <div class="valve-btn" data-valve="1">1</div>
+        </div>
+        <div class="footer-btns">
+            <button id="fingering-chart-btn" class="icon-btn">Chart</button>
+            <button id="stats-btn" class="icon-btn">Stats</button>
+            <button id="reset-btn" class="icon-btn">Reset</button>
+        </div>
+    </section>
+
+    <div id="stats-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">✕</button>
+            <h2 style="margin-top:0; font-size:22px; letter-spacing:-0.5px;">Statistics</h2>
+            <div class="modal-body"></div>
+        </div>
+    </div>
+
+    <div id="fingering-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">✕</button>
+            <h2 style="margin-top:0; font-size:22px; letter-spacing:-0.5px;">Fingering Chart</h2>
+            <div class="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="fingeringData.js"></script>
+    <script src="stats.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
